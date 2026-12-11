@@ -4,22 +4,19 @@ import { Skeleton } from '@/shared/ui/skeleton'
 export function NftCardSkeleton() {
   return (
     <div
-      className="flex flex-col overflow-hidden rounded-xl bg-card"
+      className="flex flex-col gap-3 rounded-xl bg-gradient-card p-3 shadow-card"
       data-testid="nft-card-skeleton"
     >
-      <Skeleton className="aspect-square w-full rounded-none" />
-      <div className="flex flex-col gap-4 p-5">
-        <div className="flex flex-col gap-1">
-          <Skeleton className="h-[1.375rem] w-3/4" />
-          <div className="flex items-center gap-2">
-            <Skeleton className="size-6 rounded-full" />
-            <Skeleton className="h-5 w-1/2" />
-          </div>
+      <Skeleton className="aspect-square w-full rounded-image" />
+      <div className="flex flex-col gap-2 px-1 pb-1">
+        <Skeleton className="h-5 w-3/4" />
+        <div className="flex items-center gap-2">
+          <Skeleton className="size-6 rounded-full" />
+          <Skeleton className="h-5 w-1/2" />
         </div>
-        <div className="grid grid-cols-2 gap-2">
-          <Skeleton className="h-9" />
-          <Skeleton className="h-9" />
-        </div>
+        <Skeleton className="h-3 w-1/3" />
+        <Skeleton className="h-5 w-1/2" />
+        <Skeleton className="h-4 w-1/3" />
       </div>
     </div>
   )
