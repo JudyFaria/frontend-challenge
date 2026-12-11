@@ -34,8 +34,9 @@ O comportamento existente se mantém: a `CatalogQuery` vive na URL, sobrevive a 
 5. **Rede**: não existe no domínio, e todos os preços são ETH. Mostra:
    - "Ethereum" marcado e desabilitado, com a explicação "Todas as obras são negociadas em ETH";
    - "Polygon" e "Solana" desabilitados, com "Em breve";
-   - nenhuma contagem.
+   - nenhuma contagem (o design mostra 119/78/86, que seriam dados inventados).
    O desvio fica registrado no `ARCHITECTURE.md`.
+   Dimensões desktop: sidebar de 310 px, gap de 28 px até a grade, cards de ≈ 258 px em 3 colunas.
 6. **Abas**: são atalhos de `sort`, sem campo novo na `CatalogQuery`:
    - "Todos os NFTs" → `sort=featured` (padrão, omitido da URL);
    - "Novos lançamentos" → `sort=newest`;
@@ -46,14 +47,17 @@ O comportamento existente se mantém: a `CatalogQuery` vive na URL, sobrevive a 
    - "Menor preço" (`price-asc`), "Maior preço" (`price-desc`), "Nome A–Z" (`name-asc`)
 
    Aba e "Ordenar por" escrevem o mesmo `sort`, então trocar um atualiza o outro.
-8. **Busca**: continua existindo, com debounce de 300 ms, `replace` e rótulo "Buscar". Fica no topo da área da grade (o PNG não mostra o campo; o ícone de busca do header leva até ele).
+8. **Busca**: continua existindo, com debounce de 300 ms, `replace` e rótulo "Buscar".
+   - Desktop: fica no topo da área da grade (o PNG desktop não mostra o campo; o ícone de busca do header leva até ele).
+   - Mobile: é o campo "Explorar coleções" no topo da home (ícone de lupa, `placeholder` `#B39463`, altura 50, raio 10), com o botão de filtros ao lado (gradiente `rgba(210,138,76,.45) → #D28A4C`) que abre o `sheet` de filtros.
 9. **Paginação**:
    - `CATALOG_PAGE_SIZE` passa de 12 para **9** (grade 3×3 do design); são 64 NFTs, portanto 8 páginas.
-   - Botões numerados (`<Link>` reais, `aria-current="page"`, `aria-label="Página N"`), mais "Próxima".
-   - Com muitas páginas: 1 … atual±1 … última.
+   - Botões numerados (`<Link>` reais, `aria-current="page"`, `aria-label="Página N"`), mais "Próxima" (ícone ›). A página atual fica preenchida em `primary`.
+   - Com muitas páginas: 1 … atual±1 … última. O design mostra só `1 2 3 4 ›`; as reticências são desvio por causa das 8 páginas.
 10. **Card** (`modules/catalog/nft-card`):
-    - Imagem quadrada com moldura, nome e "Preço a partir de" em laranja.
+    - Moldura com gradiente `139.5deg, #241612 → #2F1D15`, raio 15 px e sombra `0 6px 20px`; imagem quadrada com raio 24 px; nome e "Preço a partir de" em `accent-text`, bold.
     - Esgotado (`available = 0`) com selo textual "Esgotado", não só cor.
+    - O coração (favoritar) e o selo "RARO" do card mobile **não existem no domínio**: ficam fora e o desvio é registrado no `ARCHITECTURE.md`. **Revisar.**
     - Os test ids existentes ficam.
 11. **Tempo real**: sem mudança, o `nft.updated` já atualiza a lista. As facetas **não** são recalculadas por evento; elas reconciliam no próximo refetch (`realtimeQueryMeta`).
 12. **Card "NFT em destaque / Oferta limitada"** abaixo da lateral: é coberto em `home-sections`.
@@ -67,7 +71,7 @@ O comportamento existente se mantém: a `CatalogQuery` vive na URL, sobrevive a 
 - `out-of-order` / `variable-latency`: só a resposta da consulta mais recente aparece (o cancelamento por `signal` já existe).
 - `flaky-catalog` / `server-errors`: erro com "Tentar novamente"; a lateral mantém as últimas facetas conhecidas.
 - `slow-network`: skeletons com shimmer na grade (9 cards) e na lateral, com `aria-busy`.
-- Mobile 390 px: a lateral vira botão "Filtros (N)" que abre um `sheet`; grade de 2 colunas; abas com rolagem horizontal.
+- Mobile 390 px: a lateral vira o botão de filtros ao lado do campo "Explorar coleções" (com a contagem N de filtros ativos, acessível) que abre um `sheet` com raio superior 31–40; grade de 2 colunas **escalonada** (a 2ª coluna começa mais abaixo, como no frame `14:5226`); abas com rolagem horizontal se não couberem.
 
 ## Critérios de aceite
 
@@ -77,7 +81,7 @@ O comportamento existente se mantém: a `CatalogQuery` vive na URL, sobrevive a 
 - [ ] E2E `e2e/specs/01-catalog-search.spec.ts` (suíte 1 do desafio): busca + categorias combinadas + faixa de preço + ordenação + paginação, restaurados por back/forward e refresh.
 - [ ] O `00-walking-skeleton` passa a esperar 9 cards e as categorias/copy novas. É mudança de requisito, registrada no commit.
 - [ ] Regressão visual da home revisada antes/depois.
-- [ ] Desvios no `ARCHITECTURE.md`: Rede, abas como atalho de sort, campo de busca fora do PNG.
+- [ ] Desvios no `ARCHITECTURE.md`: Rede (sem contagem), abas como atalho de sort, campo de busca fora do PNG desktop, paginação com reticências, coração e "RARO" omitidos.
 - [ ] Checks completos verdes.
 
 ## Decisões pendentes (preciso da sua resposta antes de implementar)

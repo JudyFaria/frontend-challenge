@@ -16,8 +16,13 @@ Hero "Bem-vindo à Kurio / SEJA DONO DO FUTURO DA ARTE DIGITAL". À esquerda, a 
    - Transição de fade/slide em CSS, sem Three.js nem dependência nova.
 4. **CTA "EXPLORAR"**: rola até o catálogo (`#catalogo`) e dá foco ao título da seção. A `CatalogQuery` não muda.
 5. **Copy** fixa da rota em `src/routes/-home/hero-section.tsx`. É texto editorial, não dado de domínio.
-6. **Tempo real**: os slides leem o cache de `highlights`, que o `catalogRealtimeHandlers` já atualiza com `nft.updated`. O preço da legenda muda sem recarregar.
-7. **Performance (LCP)**:
+   - Desktop: "Bem-vindo à Kurio" / "SEJA DONO DO FUTURO DA ARTE DIGITAL" (≈ 43/70, bold) / "Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte digital rara, apoie artistas e tenha uma parte da cultura da internet." / botão "EXPLORAR".
+   - Mobile (frame `14:5226`): título **"SEJA DONO DA CULTURA DIGITAL"** e texto curto ("Descubra NFTs selecionados de criadores do mundo todo."), com "EXPLORAR →" como link com seta, não botão. As duas variações de copy vivem no mesmo arquivo.
+6. **Layout**:
+   - Desktop: copy à esquerda; imagem à direita com raio 24 px; pontos centralizados horizontalmente na página, abaixo da copy e da imagem (cor `primary`).
+   - Mobile: um único card arredondado (raio 20–40) com gradiente em tons de `primary`, copy à esquerda e imagem à direita, sobrepondo uma segunda imagem menor (o próximo Destaque; é só decoração visual do mesmo carrossel, sem interação própria). Pontos abaixo do card. **Sem empilhar** imagem e copy.
+7. **Tempo real**: os slides leem o cache de `highlights`, que o `catalogRealtimeHandlers` já atualiza com `nft.updated`. O preço da legenda muda sem recarregar.
+8. **Performance (LCP)**:
    - A imagem do 1º slide usa `fetchpriority="high"`, `loading="eager"` e `width`/`height` explícitos.
    - O loader de `/` já faz o prefetch dos `highlights`; adicionar `<link rel="preload" as="image">` para a imagem do 1º Destaque assim que o dado estiver disponível. A abordagem final (head do router ou outra) fica para o plano.
    - Slides 2+ com `loading="lazy"`.
@@ -34,7 +39,7 @@ Hero "Bem-vindo à Kurio / SEJA DONO DO FUTURO DA ARTE DIGITAL". À esquerda, a 
 
 ## Critérios de aceite
 
-- [ ] Hero bate com o PNG em 1440 px. Em 390 px, a imagem fica acima ou abaixo da copy (proposta) sem overflow horizontal.
+- [ ] Hero bate com `01-home.png` em 1440 px e com `10-home.png` em 390 px (card com copy à esquerda e imagem à direita), sem overflow horizontal.
 - [ ] Carrossel operável só pelo teclado; leitor de tela anuncia "Destaque N de M".
 - [ ] Com reduced-motion: sem autoplay e sem transição animada.
 - [ ] E2E: `nft.updated` num Destaque atualiza a legenda do slide.
