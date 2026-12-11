@@ -8,13 +8,16 @@
 export {
   CATALOG_PAGE_SIZE,
   CATALOG_SEARCH_DEFAULTS,
+  activeCatalogTab,
   applyCatalogChange,
+  catalogTabs,
   catalogSearchSchema,
   goToPage,
   hasActiveFilters,
   toCatalogListParams,
   toggleCategory,
   type CatalogChange,
+  type CatalogTab,
   type CatalogSearch,
 } from './domain/catalog-query'
 export { NftCard } from './nft-card/nft-card'
@@ -24,6 +27,7 @@ export { catalogRealtimeHandlers } from './realtime'
 export {
   CATALOG_SORTS,
   NFT_CATEGORIES,
+  type CatalogFacets,
   type CatalogSort,
   type Edition,
   type NftCategory,
