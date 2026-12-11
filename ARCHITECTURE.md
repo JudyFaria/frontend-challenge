@@ -76,7 +76,7 @@ O cliente valida toda resposta na entrada (`apiRequest(schema, …)`), e o mock 
 ## Acessibilidade (decisões até aqui)
 
 - Skip link, `<main id="main">`, navegação com `aria-label`, `aria-current` na paginação e na edição selecionada.
-- Card inteiro clicável com **um** único link (pseudo-elemento), o que dá um tab stop por card. Esgotado é indicado por texto ("Sold out"), não só por opacidade.
+- Card inteiro clicável com **um** único link (pseudo-elemento), o que dá um tab stop por card. Esgotado é indicado por texto ("Esgotado"), não só por opacidade.
 - Filtros de categoria usam `aria-pressed`. Busca e ordenação têm `<label>` associado.
 - Skeletons com shimmer têm `aria-hidden`, a lista em carregamento tem `aria-busy` e `prefers-reduced-motion` congela a animação.
 - `LiveAnnouncerProvider` provê regiões `aria-live` (polite/assertive) para feedback de mutations e de tempo real. O indicador de conexão é um `role="status"`.
@@ -117,6 +117,16 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 - **Tokens Kurio.** Cores, gradientes, sombras e raios vêm de `docs/design/TOKENS.md` (lido do Figma) e vivem só em `src/app/styles/globals.css`. **Desvio:** a Roboto Mono não é carregada; usa-se a pilha monoespaçada do sistema (`ui-monospace`, Menlo, Consolas), sem arquivo nem dependência extra.
 - **Imagens provisórias.** As artes dos NFTs e os avatares são SVGs gerados (`scripts/generate-placeholder-art.mjs`) até a exportação dos assets do Figma.
 - **Hero da home.** Os slides são os 3 primeiros Destaques (`highlights`), com autoplay de 6 s que respeita `prefers-reduced-motion`, pausa com hover, foco, aba oculta e botão de pausar. A copy tem duas versões no mesmo componente (desktop e mobile, alternadas por CSS). A seção "Trending collection" foi removida da home, porque o design não a tem. Os dados da legenda vêm do cache de `highlights`, atualizado por `nft.updated`.
+- **Catálogo da home (`home-catalog`).** Desvios do PNG, todos por falta de suporte no domínio:
+  - **Rede:** só informativa. Ethereum marcado e desabilitado ("Todas as obras são negociadas em ETH"), Polygon e Solana desabilitados ("Em breve"), sem contagens (119/78/86 seriam dados inventados).
+  - **Abas como atalho:** "Todos os NFTs" e "Novos lançamentos" escrevem `sort`. "Em alta" não existe como tendência: usa `featured=true` (só Destaques), por isso a `CatalogQuery` ganhou o campo `featured`.
+  - **Busca:** o PNG desktop não tem o campo; ele fica no topo da grade (rótulo "Buscar"). No mobile, o mesmo campo ("Explorar coleções") fica no topo da seção do catálogo, ao lado do botão de filtros.
+  - **Paginação** com reticências (`1 … atual±1 … última`), porque são 8 páginas de 9 e o design mostra só 4.
+  - **Coração e selo "RARO" omitidos:** favoritar no card e raridade não estão neste domínio.
+  - **Segundo preço do card:** faixa entre edições (`priceTo`, maior preço), não preço riscado. `priceTo` também viaja em `nft.updated`.
+  - **Formato decimal:** ponto em todo lugar (`EthAmount.format`), inclusive no filtro de preço.
+  - **Facetas:** contagem por categoria sem a própria seleção e limites de preço sem a faixa, vindos de `GET /nfts`. Não são recalculadas por `nft.updated`; reconciliam no próximo refetch.
+  - **Faixa invertida na URL** (`priceMin > priceMax`): os valores são trocados.
 - **Idioma.** UI em pt-BR e `lang="pt-BR"`; identificadores e código em inglês.
 - **`RealtimeIndicator` fora do design.** Fica no header, discreto, com largura reservada.
 - **Badge do carrinho oculto.** Só aparece quando o contexto `cart` expuser a contagem.
@@ -126,15 +136,17 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 
 ## Status das fatias
 
-| Fatia                                                                       | Status                                                |
-| --------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Fundação (tooling, contratos, http, realtime, mock server, E2E, Lighthouse) | ✅                                                    |
-| Catálogo (busca, filtros, ordenação, paginação, destaques)                  | ✅ funcional, visual provisório                       |
-| Detalhe (galeria, edições)                                                  | 🟡 parcial (quantidade, favoritos e compra pendentes) |
-| Identidade (cadastro, login, logout, expiração)                             | ⏳                                                    |
-| Favoritos (otimista + rollback)                                             | ⏳                                                    |
-| Carrinho + cotação + cupom                                                  | ⏳                                                    |
-| Carteiras + perfil                                                          | ⏳                                                    |
-| Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                    |
-| Home: hero (carrossel de destaques)                                         | ✅ E2E verdes; Lighthouse pendente                    |
-| Fidelidade ao Figma, regressão visual, ajustes de performance               | ⏳                                                    |
+| Fatia                                                                       | Status                                                 |
+| --------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Fundação (tooling, contratos, http, realtime, mock server, E2E, Lighthouse) | ✅                                                     |
+| Catálogo (busca, filtros, ordenação, paginação, destaques)                  | ✅ visual Kurio; regressão visual pendente             |
+| Detalhe (galeria, edições)                                                  | 🟡 parcial (quantidade, favoritos e compra pendentes)  |
+| Identidade (cadastro, login, logout, expiração)                             | ⏳                                                     |
+| Favoritos (otimista + rollback)                                             | ⏳                                                     |
+| Carrinho + cotação + cupom                                                  | ⏳                                                     |
+| Carteiras + perfil                                                          | ⏳                                                     |
+| Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                     |
+| Home: hero (carrossel de destaques)                                         | ✅ E2E verdes; Lighthouse pendente                     |
+| Home: catálogo (facetas, preço, abas, paginação)                            | ✅ E2E verdes; regressão visual e Lighthouse pendentes |
+| Home: seções (destaque, banners, diário, newsletter)                        | ⏳                                                     |
+| Fidelidade ao Figma, regressão visual, ajustes de performance               | ⏳                                                     |

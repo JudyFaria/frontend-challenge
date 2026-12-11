@@ -10,32 +10,39 @@ import { expect, test } from '../fixtures/mock'
 test.describe('walking skeleton', () => {
   test('catalog loads through the mocked REST API', async ({ page, mock }) => {
     await mock.open('/')
-    await expect(page.getByTestId('catalog-grid').getByTestId('nft-card')).toHaveCount(12)
-    await expect(page.getByTestId('catalog-summary')).toHaveText('64 results')
+    await expect(page.getByTestId('catalog-grid').getByTestId('nft-card')).toHaveCount(9)
+    await expect(page.getByTestId('catalog-summary')).toHaveText('64 resultados')
   })
 
   test('search lives in the URL, resets pagination and survives history navigation', async ({
     page,
     mock,
+    isMobile,
   }) => {
     await mock.open('/?page=2')
-    await expect(page.getByRole('link', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('link', { name: 'Página 2' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
 
-    await page.getByLabel('Search').fill('galaxy')
+    await page.getByRole('searchbox', { name: 'Buscar' }).fill('galaxy')
     await expect(page).toHaveURL(/q=galaxy/)
     await expect(page).not.toHaveURL(/page=/)
 
-    await page.getByRole('button', { name: 'Art', exact: true }).click()
+    // On mobile the sidebar lives in the filters sheet.
+    if (isMobile) await page.getByRole('button', { name: /Filtros/ }).click()
+    await page.getByRole('button', { name: /^Arte digital/ }).click()
+    if (isMobile) await page.keyboard.press('Escape')
     await expect(page).toHaveURL(/category=/)
     const cards = page.getByTestId('catalog-grid').getByTestId('nft-card')
     await expect(cards.first()).toBeVisible()
 
     await page.goBack()
     await expect(page).not.toHaveURL(/category=/)
-    await expect(page.getByLabel('Search')).toHaveValue('galaxy')
+    await expect(page.getByRole('searchbox', { name: 'Buscar' })).toHaveValue('galaxy')
 
     await page.reload()
-    await expect(page.getByLabel('Search')).toHaveValue('galaxy')
+    await expect(page.getByRole('searchbox', { name: 'Buscar' })).toHaveValue('galaxy')
   })
 
   test('nft.updated reaches the card through socket.io and is applied once', async ({
