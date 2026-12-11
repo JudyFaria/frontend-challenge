@@ -114,9 +114,13 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 
 ## Desvios do Figma e substituições de assets
 
-- **Tokens visuais provisórios.** As cores (`#2b2b2b`, `#3b3b3b`, `#a259ff`…), as fontes (Work Sans + Space Mono, self-hosted via Fontsource) e os raios são placeholders até a extração dos tokens do Figma. Todos estão centralizados em `src/app/styles/globals.css`.
+- **Tokens Kurio.** Cores, gradientes, sombras e raios vêm de `docs/design/TOKENS.md` (lido do Figma) e vivem só em `src/app/styles/globals.css`. **Desvio:** a Roboto Mono não é carregada; usa-se a pilha monoespaçada do sistema (`ui-monospace`, Menlo, Consolas), sem arquivo nem dependência extra.
 - **Imagens provisórias.** As artes dos NFTs e os avatares são SVGs gerados (`scripts/generate-placeholder-art.mjs`) até a exportação dos assets do Figma.
-- **Idioma.** Os textos da UI estão em inglês e `lang="en"`, presumindo um layout em inglês. Isso precisa ser confirmado no Figma.
+- **Idioma.** UI em pt-BR e `lang="pt-BR"`; identificadores e código em inglês.
+- **`RealtimeIndicator` fora do design.** Fica no header, discreto, com largura reservada.
+- **Badge do carrinho oculto.** Só aparece quando o contexto `cart` expuser a contagem.
+- **Tab bar mobile sem Favoritos e sem ação central (scan).** Não existem no domínio; só entram Início, Carrinho e Perfil.
+- **Criadores, Aprenda e links do footer fora do escopo** são texto não navegável com "Em breve". Redes sociais ficam desabilitadas.
 - **Filtro de preço.** A faixa de preço é suportada pela URL e pela API, mas ainda não tem controle na UI.
 
 ## Status das fatias

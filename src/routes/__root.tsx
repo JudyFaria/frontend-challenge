@@ -3,6 +3,7 @@ import { createRootRouteWithContext, HeadContent, Outlet } from '@tanstack/react
 import { NotFoundPage } from './-layout/not-found-page'
 import { RouteError } from './-layout/route-error'
 import { SiteFooter } from './-layout/site-footer'
+import { MobileTabBar } from './-layout/mobile-tab-bar'
 import { SiteHeader } from './-layout/site-header'
 import { SkipLink } from './-layout/skip-link'
 
@@ -11,7 +12,7 @@ export interface RouterContext {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  head: () => ({ meta: [{ title: 'NFT Marketplace' }] }),
+  head: () => ({ meta: [{ title: 'Kurio' }] }),
   component: RootLayout,
   notFoundComponent: () => <NotFoundPage />,
   errorComponent: RouteError,
@@ -28,6 +29,7 @@ function RootLayout() {
           <Outlet />
         </main>
         <SiteFooter />
+        <MobileTabBar />
       </div>
     </>
   )

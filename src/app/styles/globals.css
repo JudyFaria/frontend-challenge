@@ -1,55 +1,75 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* Self-hosted fonts (no third-party font requests at runtime). */
-@import '@fontsource-variable/work-sans/wght.css';
-@import '@fontsource/space-mono/latin-400.css';
-@import '@fontsource/space-mono/latin-700.css';
-
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens.
- * PLACEHOLDER palette/typography until the Figma tokens are extracted
- * (see ARCHITECTURE.md → "Desvios do Figma"). Components only consume the
- * semantic tokens below, so swapping values here restyles the whole app.
+ * Design tokens — identidade Kurio. Fonte da verdade: docs/design/TOKENS.md.
+ * Components only consume the semantic tokens below; no hex outside this file.
  */
 :root {
-  --radius: 1.25rem;
+  --radius: 0.9375rem; /* 15px: cards */
 
-  --background: #2b2b2b;
-  --foreground: #ffffff;
-  --card: #3b3b3b;
-  --card-foreground: #ffffff;
-  --popover: #3b3b3b;
-  --popover-foreground: #ffffff;
-  --primary: #a259ff;
-  --primary-foreground: #ffffff;
-  --secondary: #3b3b3b;
-  --secondary-foreground: #ffffff;
-  --muted: #3b3b3b;
-  --muted-foreground: #cccccc;
-  --accent: #a259ff;
-  --accent-foreground: #ffffff;
-  --destructive: #ff6b6b;
-  --destructive-foreground: #1a1a1a;
-  --success: #4ade80;
-  --border: #858584;
-  --input: #858584;
-  --ring: #c9a4ff;
+  --background: #140d0a;
+  --foreground: #f5f1eb;
+  --card: #241612;
+  --card-foreground: #f5f1eb;
+  --popover: #241612;
+  --popover-foreground: #f5f1eb;
+  --primary: #d28a4c;
+  --primary-foreground: #140d0a;
+  --secondary: #2f1d15;
+  --secondary-foreground: #f5f1eb;
+  --muted: #2f1d15;
+  --muted-foreground: #cfb28c;
+  --accent: #2f1d15;
+  --accent-foreground: #f5f1eb;
+  --destructive: #f0805f;
+  --destructive-foreground: #140d0a;
+  --success: #00a66c;
+  --border: #3f2319;
+  --input: #3f2319;
+  --ring: #d28a4c;
 
-  --skeleton-base: #3b3b3b;
-  --skeleton-highlight: #4a4a4a;
+  --surface-raised: #2f1d15;
+  --surface-dark: #38220f;
+  --border-soft: #55321f;
+  --accent-text: #e89b55;
+  --placeholder: #b39463;
+  --amber: #e3a44e;
+  --coral: #f0805f;
+
+  --gradient-primary: linear-gradient(100deg, #d28a4c 4%, rgb(210 138 76 / 0.8) 122%);
+  --gradient-card: linear-gradient(139.5deg, #241612 12%, #2f1d15 107%);
+  --gradient-filter: linear-gradient(137deg, rgb(210 138 76 / 0.45) 25%, #d28a4c 100%);
+  --shadow-card: 0 6px 20px #0a060473;
+
+  --radius-image: 1.5rem; /* 24px */
+  --radius-input: 0.1875rem; /* 3px desktop */
+  --radius-input-mobile: 0.625rem; /* 10px */
+
+  --skeleton-base: #241612;
+  --skeleton-highlight: #2f1d15;
 }
 
 @theme inline {
-  --font-sans: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-sans:
+    ui-monospace, 'Roboto Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-mono:
+    ui-monospace, 'Roboto Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 
   --radius-sm: calc(var(--radius) - 0.75rem);
   --radius-md: calc(var(--radius) - 0.5rem);
   --radius-lg: calc(var(--radius) - 0.25rem);
   --radius-xl: var(--radius);
+  --radius-image: var(--radius-image);
+  --radius-input: var(--radius-input);
+  --radius-input-mobile: var(--radius-input-mobile);
+
+  --shadow-card: var(--shadow-card);
+  --background-image-gradient-primary: var(--gradient-primary);
+  --background-image-gradient-card: var(--gradient-card);
+  --background-image-gradient-filter: var(--gradient-filter);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -71,6 +91,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-dark: var(--surface-dark);
+  --color-border-soft: var(--border-soft);
+  --color-accent-text: var(--accent-text);
+  --color-placeholder: var(--placeholder);
+  --color-amber: var(--amber);
+  --color-coral: var(--coral);
   --color-skeleton-base: var(--skeleton-base);
   --color-skeleton-highlight: var(--skeleton-highlight);
 

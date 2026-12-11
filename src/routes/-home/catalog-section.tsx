@@ -25,7 +25,7 @@ export function CatalogSection() {
   const clearFilters = () => navigate({ search: {} })
 
   return (
-    <section aria-labelledby="catalog-title" className="flex flex-col gap-8">
+    <section id="catalogo" aria-labelledby="catalog-title" className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <h2 id="catalog-title" className="text-2xl font-semibold sm:text-3xl">
           Browse the marketplace
