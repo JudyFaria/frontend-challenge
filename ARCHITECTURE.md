@@ -109,13 +109,14 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 
 - O estado do catálogo vive na URL. Digitar na busca **substitui** a entrada do histórico (debounce de 300 ms), enquanto filtros e ordenação **empilham** entradas, então "Voltar" desfaz o último filtro.
 - Qualquer mudança de busca, filtro ou ordenação volta para a página 1.
-- Falha de destaques: a seção some, porque é decorativa e o catálogo continua utilizável. Falha do catálogo: painel com "Try again". Falha em refetch com dados em tela: banner, mantendo os resultados anteriores.
+- Falha de destaques: o hero mantém a copy e o CTA e a imagem cai para um placeholder decorativo, sem erro em tela, porque o catálogo abaixo já trata a falha. O catálogo continua utilizável. Falha do catálogo: painel com "Try again". Falha em refetch com dados em tela: banner, mantendo os resultados anteriores.
 - Rotas ainda não implementadas dizem explicitamente que não estão disponíveis (nenhum sucesso falso).
 
 ## Desvios do Figma e substituições de assets
 
 - **Tokens Kurio.** Cores, gradientes, sombras e raios vêm de `docs/design/TOKENS.md` (lido do Figma) e vivem só em `src/app/styles/globals.css`. **Desvio:** a Roboto Mono não é carregada; usa-se a pilha monoespaçada do sistema (`ui-monospace`, Menlo, Consolas), sem arquivo nem dependência extra.
 - **Imagens provisórias.** As artes dos NFTs e os avatares são SVGs gerados (`scripts/generate-placeholder-art.mjs`) até a exportação dos assets do Figma.
+- **Hero da home.** Os slides são os 3 primeiros Destaques (`highlights`), com autoplay de 6 s que respeita `prefers-reduced-motion`, pausa com hover, foco, aba oculta e botão de pausar. A copy tem duas versões no mesmo componente (desktop e mobile, alternadas por CSS). A seção "Trending collection" foi removida da home, porque o design não a tem. Os dados da legenda vêm do cache de `highlights`, atualizado por `nft.updated`.
 - **Idioma.** UI em pt-BR e `lang="pt-BR"`; identificadores e código em inglês.
 - **`RealtimeIndicator` fora do design.** Fica no header, discreto, com largura reservada.
 - **Badge do carrinho oculto.** Só aparece quando o contexto `cart` expuser a contagem.
@@ -135,4 +136,5 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 | Carrinho + cotação + cupom                                                  | ⏳                                                    |
 | Carteiras + perfil                                                          | ⏳                                                    |
 | Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                    |
+| Home: hero (carrossel de destaques)                                         | ✅ E2E verdes; Lighthouse pendente                    |
 | Fidelidade ao Figma, regressão visual, ajustes de performance               | ⏳                                                    |
