@@ -133,7 +133,7 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
   - **Banners** são links reais para `/?sort=newest#catalogo` e `/?category=digital-art#catalogo`. Imagens do banner e do Diário são as artes placeholder dos NFTs até a exportação do Figma.
   - **Animação de entrada** (`Reveal`): `IntersectionObserver` + CSS, só com `prefers-reduced-motion: no-preference`. O estado final é o padrão; só o conteúdo abaixo da dobra é escondido e revelado.
   - **Mobile abaixo da dobra** (banners, Diário, benefícios) é proposta nossa: o PNG mobile mostra só o topo da home.
-  - **Pendência conhecida:** em 768 px o header (logo, 5 itens de navegação, "Ao vivo" e "Entrar") é mais largo que a tela e gera rolagem horizontal. Fica fora desta fatia e precisa de uma decisão de design do header (`fixme` em `02-home-sections.spec.ts`).
+  - **Header entre `md` e `lg`:** os espaçamentos do header são compactados (`gap-4`/`gap-5` até `lg`) para que logo, navegação, "Ao vivo" e "Entrar" caibam em 768 px sem rolagem horizontal. A navegação continua visível.
 - **Idioma.** UI em pt-BR e `lang="pt-BR"`; identificadores e código em inglês.
 - **`RealtimeIndicator` fora do design.** Fica no header, discreto, com largura reservada.
 - **Badge do carrinho oculto.** Só aparece quando o contexto `cart` expuser a contagem.

@@ -54,13 +54,13 @@ export function SiteHeader() {
 
   return (
     <header className={cn('bg-background', hasHeaderDivider(pathname) && 'border-b border-border')}>
-      <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-6 px-6 xl:px-0">
+      <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between gap-4 px-6 lg:gap-6 xl:px-0">
         <Link to="/" className="text-sm font-bold tracking-[0.1em] text-foreground">
           KURIO
         </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-5 lg:gap-10">
             {MAIN_NAV.map((item) => (
               <li key={item.id}>
                 {item.kind === 'link' ? (
@@ -91,7 +91,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-4 md:gap-7">
+        <div className="flex items-center gap-4 lg:gap-7">
           <RealtimeIndicator />
           <Link
             to="/"

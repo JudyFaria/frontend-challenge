@@ -167,9 +167,10 @@ test.describe('layout', () => {
     })
   }
 
-  // Known issue outside this slice: at 768px the site header (logo + 5 nav items +
-  // "Ao vivo" + "Entrar") is wider than the viewport. Needs a header design decision.
-  test.fixme('whole page has no horizontal overflow at 768px', async ({ page, mock }) => {
+  test('whole page (header included) has no horizontal overflow at 768px', async ({
+    page,
+    mock,
+  }) => {
     await page.setViewportSize({ width: 768, height: 900 })
     await mock.open('/')
     await expect(page.getByTestId('catalog-grid')).toBeVisible()
