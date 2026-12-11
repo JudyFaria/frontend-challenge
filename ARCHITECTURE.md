@@ -127,6 +127,13 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
   - **Formato decimal:** ponto em todo lugar (`EthAmount.format`), inclusive no filtro de preço.
   - **Facetas:** contagem por categoria sem a própria seleção e limites de preço sem a faixa, vindos de `GET /nfts`. Não são recalculadas por `nft.updated`; reconciliam no próximo refetch.
   - **Faixa invertida na URL** (`priceMin > priceMax`): os valores são trocados.
+- **Seções da home (`home-sections`).**
+  - **NFT em destaque:** é o Destaque de rank 4 (os ranks 1–3 são o hero), lido de `highlights`, então recebe `nft.updated`. "OFERTA LIMITADA" é rótulo editorial e vira "ESGOTADO" sem estoque. Some sem deixar espaço com menos de 4 destaques ou com erro.
+  - **Diário da Cunhagem e newsletter não são funcionais:** copy fixa em `routes/-home/`, "Ler mais →" é texto `aria-disabled` ("Em breve") e a newsletter só valida o formato do e-mail. Nunca mostra sucesso e não faz request; avisa "A inscrição na newsletter ainda não está disponível."
+  - **Banners** são links reais para `/?sort=newest#catalogo` e `/?category=digital-art#catalogo`. Imagens do banner e do Diário são as artes placeholder dos NFTs até a exportação do Figma.
+  - **Animação de entrada** (`Reveal`): `IntersectionObserver` + CSS, só com `prefers-reduced-motion: no-preference`. O estado final é o padrão; só o conteúdo abaixo da dobra é escondido e revelado.
+  - **Mobile abaixo da dobra** (banners, Diário, benefícios) é proposta nossa: o PNG mobile mostra só o topo da home.
+  - **Pendência conhecida:** em 768 px o header (logo, 5 itens de navegação, "Ao vivo" e "Entrar") é mais largo que a tela e gera rolagem horizontal. Fica fora desta fatia e precisa de uma decisão de design do header (`fixme` em `02-home-sections.spec.ts`).
 - **Idioma.** UI em pt-BR e `lang="pt-BR"`; identificadores e código em inglês.
 - **`RealtimeIndicator` fora do design.** Fica no header, discreto, com largura reservada.
 - **Badge do carrinho oculto.** Só aparece quando o contexto `cart` expuser a contagem.
@@ -148,5 +155,5 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 | Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                     |
 | Home: hero (carrossel de destaques)                                         | ✅ E2E verdes; Lighthouse pendente                     |
 | Home: catálogo (facetas, preço, abas, paginação)                            | ✅ E2E verdes; regressão visual e Lighthouse pendentes |
-| Home: seções (destaque, banners, diário, newsletter)                        | ⏳                                                     |
+| Home: seções (destaque, banners, diário, newsletter)                        | ✅ E2E verdes; Lighthouse e regressão visual pendentes |
 | Fidelidade ao Figma, regressão visual, ajustes de performance               | ⏳                                                     |
