@@ -27,7 +27,11 @@ export function CatalogSection() {
   return (
     <section id="catalogo" aria-labelledby="catalog-title" className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h2 id="catalog-title" className="text-2xl font-semibold sm:text-3xl">
+        <h2
+          id="catalog-title"
+          tabIndex={-1}
+          className="text-2xl font-semibold outline-none sm:text-3xl"
+        >
           Browse the marketplace
         </h2>
         <p role="status" className="text-sm text-muted-foreground" data-testid="catalog-summary">
