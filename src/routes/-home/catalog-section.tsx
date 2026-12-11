@@ -14,6 +14,7 @@ import { isApiError } from '@/shared/http'
 import { cn } from '@/shared/lib/utils'
 import { Button } from '@/shared/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/shared/ui/sheet'
+import { FeaturedNftCard } from './featured-nft-card'
 import { CatalogPagination } from './catalog-pagination'
 import { CatalogSidebar } from './catalog-sidebar'
 import { CatalogSearchField, CatalogSortSelect, CatalogTabs } from './catalog-toolbar'
@@ -83,12 +84,12 @@ export function CatalogSection() {
         </Sheet>
       </div>
 
-      <div className="flex flex-col gap-7 lg:flex-row">
-        <aside aria-label="Filtros" className="hidden w-[19.375rem] shrink-0 lg:block">
+      <div className="grid gap-6 lg:grid-cols-[19.375rem_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-7">
+        <aside aria-label="Filtros" className="hidden lg:block">
           <CatalogSidebar facets={data?.facets} isLoading={isPending} />
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <CatalogTabs />
             <CatalogSortSelect />
@@ -174,6 +175,8 @@ export function CatalogSection() {
             </>
           )}
         </div>
+        {/* After the grid on mobile; under the filters on desktop. */}
+        <FeaturedNftCard className="lg:col-start-1 lg:row-start-2 lg:self-start" />
       </div>
     </section>
   )

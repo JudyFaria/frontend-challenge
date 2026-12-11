@@ -5,8 +5,11 @@ import {
   catalogSearchSchema,
   toCatalogListParams,
 } from '@/modules/catalog'
+import { BenefitsSection } from './-home/benefits-section'
 import { CatalogSection } from './-home/catalog-section'
 import { HeroSection } from './-home/hero-section'
+import { JournalSection } from './-home/journal-section'
+import { PromoBanners } from './-home/promo-banners'
 
 export const Route = createFileRoute('/')({
   validateSearch: catalogSearchSchema,
@@ -27,6 +30,9 @@ function HomePage() {
     <div className="mx-auto flex max-w-7xl flex-col gap-16 px-4 py-10 sm:px-8 sm:py-16">
       <HeroSection />
       <CatalogSection />
+      <PromoBanners />
+      <JournalSection />
+      <BenefitsSection />
     </div>
   )
 }

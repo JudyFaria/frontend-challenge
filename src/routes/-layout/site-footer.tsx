@@ -1,9 +1,10 @@
 import { Link } from '@tanstack/react-router'
+import type { NftCategory } from '@/modules/catalog'
 
 const SOON = 'Em breve'
 
 type FooterLink =
-  { label: string; to: '/profile' } | { label: string; category: string } | { label: string }
+  { label: string; to: '/profile' } | { label: string; category: NftCategory } | { label: string }
 
 const COLUMNS: readonly { title: string; links: readonly FooterLink[] }[] = [
   {
@@ -70,14 +71,7 @@ function FooterItem({ link }: { link: FooterLink }) {
   }
   if ('category' in link) {
     return (
-      <Link
-        to="/"
-        // TODO(home-catalog): the contract still has the old categories; the new slugs land
-        // with that slice, which removes this cast. Until then the URL falls back to "all".
-        search={{ category: [link.category] } as never}
-        hash="catalogo"
-        className={linkClass}
-      >
+      <Link to="/" search={{ category: [link.category] }} hash="catalogo" className={linkClass}>
         {link.label}
       </Link>
     )
