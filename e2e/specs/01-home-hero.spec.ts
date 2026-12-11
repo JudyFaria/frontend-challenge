@@ -6,7 +6,7 @@ test.describe('hero', () => {
   test('copy and CTA render with the highlights carousel', async ({ page, mock }) => {
     await mock.open('/')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'EXPLORAR' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'EXPLORAR', exact: true })).toBeVisible()
     await expect(page.getByTestId('hero-slide')).toHaveCount(3)
     await expect(page.locator('[data-testid="hero-slide"][data-active="true"]')).toHaveCount(1)
     await expect(
@@ -32,7 +32,7 @@ test.describe('hero', () => {
 
   test('CTA scrolls to the catalog and focuses its title', async ({ page, mock }) => {
     await mock.open('/')
-    await page.getByRole('link', { name: 'EXPLORAR' }).click()
+    await page.getByRole('link', { name: 'EXPLORAR', exact: true }).click()
     await expect(page.locator('#catalog-title')).toBeFocused()
     await expect(page.locator('#catalogo')).toBeInViewport()
   })
@@ -109,7 +109,7 @@ test.describe('hero (degraded)', () => {
   }) => {
     await mock.open('/', 'empty-catalog')
     await expect(page.getByTestId('hero-placeholder')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'EXPLORAR' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'EXPLORAR', exact: true })).toBeVisible()
     await expect(
       page.locator('section[aria-labelledby="hero-title"]').getByRole('tab'),
     ).toHaveCount(0)
@@ -118,7 +118,7 @@ test.describe('hero (degraded)', () => {
   test('server errors: placeholder, no error shown in the hero', async ({ page, mock }) => {
     await mock.open('/', 'server-errors')
     await expect(page.getByTestId('hero-placeholder')).toBeVisible({ timeout: 15_000 })
-    await expect(page.getByRole('link', { name: 'EXPLORAR' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'EXPLORAR', exact: true })).toBeVisible()
     await expect(
       page.locator('section[aria-labelledby="hero-title"]').getByRole('tab'),
     ).toHaveCount(0)
