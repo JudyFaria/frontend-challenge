@@ -19,6 +19,7 @@ function readListParams(url: URL) {
     q: search.get('q') ?? undefined,
     category: categories.length ? categories : undefined,
     onlyAvailable: search.get('onlyAvailable') === 'true' ? true : undefined,
+    featured: search.get('featured') === 'true' ? true : undefined,
     priceMin: search.get('priceMin') ?? undefined,
     priceMax: search.get('priceMax') ?? undefined,
     sort: search.get('sort') ?? 'featured',

@@ -8,7 +8,7 @@ Legenda: ✅ implementado (cliente + mock) · ⏳ definido aqui, implementado co
 
 - JSON em UTF-8. Datas em ISO-8601 (UTC).
 - **Valores em ETH são strings decimais** (`"1.25"`), com até 18 casas e sem notação exponencial. Quantidades são inteiros.
-- Arrays em query string usam chaves repetidas: `?category=art&category=music`.
+- Arrays em query string usam chaves repetidas: `?category=digital-art&category=music`.
 - Autenticação: `Authorization: Bearer <accessToken>`.
 - Listas paginadas: `{ items, page, pageSize, totalItems, totalPages }`.
 - Recursos com tempo real carregam `version` (inteiro crescente).
@@ -57,19 +57,24 @@ Falhas sem resposta viram, no cliente, `NETWORK` ou `TIMEOUT` (`retryable`), `CA
 
 ## NFTs
 
-| Método | Path               | Requisição                                                                         | Resposta                                                  | Status |
-| ------ | ------------------ | ---------------------------------------------------------------------------------- | --------------------------------------------------------- | ------ |
-| GET    | `/nfts`            | `q?, category*?, onlyAvailable?, priceMin?, priceMax?, sort, page, pageSize (≤48)` | `200 Page<NftSummary>` · `422`                            | ✅     |
-| GET    | `/nfts/highlights` | —                                                                                  | `200 { items: NftSummary[] }` (até 6, por `featuredRank`) | ✅     |
-| GET    | `/nfts/:nftId`     | —                                                                                  | `200 { nft: NftDetail }` · `404 NOT_FOUND`                | ✅     |
+| Método | Path               | Requisição                                                                                    | Resposta                                                  | Status |
+| ------ | ------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------ |
+| GET    | `/nfts`            | `q?, category*?, onlyAvailable?, featured?, priceMin?, priceMax?, sort, page, pageSize (≤48)` | `200 Page<NftSummary> & { facets }` · `422`               | ✅     |
+| GET    | `/nfts/highlights` | —                                                                                             | `200 { items: NftSummary[] }` (até 6, por `featuredRank`) | ✅     |
+| GET    | `/nfts/:nftId`     | —                                                                                             | `200 { nft: NftDetail }` · `404 NOT_FOUND`                | ✅     |
 
 - `sort`: `featured | newest | price-asc | price-desc | name-asc` (desempate estável por id).
 - `q` busca no nome do NFT e no nome do criador (case-insensitive). Filtros são combinados com E; categorias entre si com OU.
 - Faixa de preço aplicada sobre `priceFrom`.
+- `featured=true` restringe aos NFTs com `featuredRank` (aba "Em alta").
+- Categorias: `digital-art | photography | music | 3d-art | collectibles | generative | gaming | memberships | utility`.
+- `facets` descreve a busca atual:
+  - `categories`: contagem por categoria considerando todos os filtros **exceto** a própria seleção de categorias;
+  - `price`: `{ min, max }` de `priceFrom` considerando todos os filtros **exceto** a faixa de preço (`"0"`/`"0"` se nada casar).
 
 ```ts
 NftSummary = { id, name, image: ImageRef, creator: { id, name, avatar }, category,
-               priceFrom: EthDecimal, available: int, version: int }
+               priceFrom: EthDecimal, priceTo: EthDecimal, available: int, version: int }
 NftDetail  = NftSummary & { description, gallery: ImageRef[], tags: string[], mintedAt,
                editions: { id, name, price: EthDecimal, supply, available, maxPerOrder }[] }
 ImageRef   = { src, alt, width, height }

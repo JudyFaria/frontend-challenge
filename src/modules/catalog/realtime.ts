@@ -9,6 +9,7 @@ function patchSummary<Item extends NftSummary>(item: Item, event: NftUpdatedEven
   return {
     ...item,
     priceFrom: event.data.priceFrom,
+    priceTo: event.data.priceTo,
     available: event.data.available,
     version: event.version,
   }

@@ -40,6 +40,7 @@ Mudança de preço e/ou disponibilidade de um NFT. Escopo: `public`.
 data: {
   nftId: string
   priceFrom: EthDecimal          // novo menor preço entre edições
+  priceTo: EthDecimal            // novo maior preço entre edições
   available: number              // nova disponibilidade total
   editions: { id: string, price: EthDecimal, available: number }[]
 }

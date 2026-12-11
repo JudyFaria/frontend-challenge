@@ -3,14 +3,15 @@ import { CreatorId, EditionId, NftId, ethDecimalSchema } from '@/shared/kernel'
 import { imageRefSchema, pageOf } from './http'
 
 export const NFT_CATEGORIES = [
-  'art',
-  'collectibles',
-  'music',
+  'digital-art',
   'photography',
-  'video',
+  'music',
+  '3d-art',
+  'collectibles',
+  'generative',
+  'gaming',
+  'memberships',
   'utility',
-  'sport',
-  'virtual-worlds',
 ] as const
 export const nftCategorySchema = z.enum(NFT_CATEGORIES)
 export type NftCategory = z.infer<typeof nftCategorySchema>
@@ -45,6 +46,8 @@ export const nftSummarySchema = z.object({
   creator: creatorSchema,
   category: nftCategorySchema,
   priceFrom: ethDecimalSchema,
+  /** Highest edition price; with `priceFrom` it forms the range shown on the card. */
+  priceTo: ethDecimalSchema,
   available: z.number().int().min(0),
   version: z.number().int().min(0),
 })
@@ -67,6 +70,8 @@ export const catalogListParamsSchema = z.object({
   q: z.string().trim().max(100).optional(),
   category: z.array(nftCategorySchema).optional(),
   onlyAvailable: z.boolean().optional(),
+  /** Only NFTs with a `featuredRank` (the "Em alta" tab). */
+  featured: z.boolean().optional(),
   priceMin: ethDecimalSchema.optional(),
   priceMax: ethDecimalSchema.optional(),
   sort: catalogSortSchema,
@@ -75,7 +80,19 @@ export const catalogListParamsSchema = z.object({
 })
 export type CatalogListParams = z.input<typeof catalogListParamsSchema>
 
-export const catalogListResponseSchema = pageOf(nftSummarySchema)
+/**
+ * Facets of the current search. `categories` counts every filter except the
+ * category selection itself; `price` bounds the catalog without the price range.
+ */
+export const catalogFacetsSchema = z.object({
+  categories: z.record(nftCategorySchema, z.number().int().min(0)),
+  price: z.object({ min: ethDecimalSchema, max: ethDecimalSchema }),
+})
+export type CatalogFacets = z.infer<typeof catalogFacetsSchema>
+
+export const catalogListResponseSchema = pageOf(nftSummarySchema).extend({
+  facets: catalogFacetsSchema,
+})
 export type CatalogListResponse = z.infer<typeof catalogListResponseSchema>
 
 export const nftHighlightsResponseSchema = z.object({ items: z.array(nftSummarySchema) })

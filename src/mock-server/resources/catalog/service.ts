@@ -1,6 +1,9 @@
 import type { z } from 'zod'
+import { NFT_CATEGORIES } from '@/contracts/catalog'
 import type {
+  CatalogFacets,
   CatalogSort,
+  NftCategory,
   catalogListParamsSchema,
   nftDetailSchema,
   nftSummarySchema,
@@ -21,6 +24,12 @@ function priceFrom(record: NftRecord): EthDecimal {
     .reduce((lowest, price) => EthAmount.min(lowest, price))
 }
 
+function priceTo(record: NftRecord): EthDecimal {
+  return record.editions
+    .map((edition) => edition.price as EthDecimal)
+    .reduce((highest, price) => EthAmount.max(highest, price))
+}
+
 function totalAvailable(record: NftRecord): number {
   return record.editions.reduce((sum, edition) => sum + edition.available, 0)
 }
@@ -35,6 +44,7 @@ export function toSummary(state: MockState, record: NftRecord): SummaryBody {
     creator,
     category: record.category,
     priceFrom: priceFrom(record),
+    priceTo: priceTo(record),
     available: totalAvailable(record),
     version: record.version,
   }
@@ -61,21 +71,61 @@ const comparators: Record<CatalogSort, (a: NftRecord, b: NftRecord) => number> =
   'name-asc': (a, b) => a.name.localeCompare(b.name, 'en'),
 }
 
-/** Search, combined filters, sort (stable by id) and pagination. */
-export function listNfts(state: MockState, params: ListParams) {
+type Dimension = 'category' | 'price'
+
+function matchesFilters(
+  state: MockState,
+  record: NftRecord,
+  params: ListParams,
+  skip?: Dimension,
+): boolean {
   const q = params.q?.toLowerCase()
-  const matches = Object.values(state.nfts).filter((record) => {
-    if (q) {
-      const creatorName = state.creators[record.creatorId]?.name.toLowerCase() ?? ''
-      if (!record.name.toLowerCase().includes(q) && !creatorName.includes(q)) return false
-    }
-    if (params.category && !params.category.includes(record.category)) return false
-    if (params.onlyAvailable && totalAvailable(record) === 0) return false
+  if (q) {
+    const creatorName = state.creators[record.creatorId]?.name.toLowerCase() ?? ''
+    if (!record.name.toLowerCase().includes(q) && !creatorName.includes(q)) return false
+  }
+  if (skip !== 'category' && params.category && !params.category.includes(record.category))
+    return false
+  if (params.onlyAvailable && totalAvailable(record) === 0) return false
+  if (params.featured && record.featuredRank === null) return false
+  if (skip !== 'price') {
     const price = priceFrom(record)
     if (params.priceMin && EthAmount.compare(price, params.priceMin) < 0) return false
     if (params.priceMax && EthAmount.compare(price, params.priceMax) > 0) return false
-    return true
-  })
+  }
+  return true
+}
+
+/** Counts per category (without the category selection) and price bounds (without the price range). */
+function buildFacets(state: MockState, params: ListParams): CatalogFacets {
+  const records = Object.values(state.nfts)
+  const categories = Object.fromEntries(NFT_CATEGORIES.map((category) => [category, 0])) as Record<
+    NftCategory,
+    number
+  >
+  for (const record of records) {
+    if (matchesFilters(state, record, params, 'category')) categories[record.category] += 1
+  }
+
+  let min: EthDecimal | null = null
+  let max: EthDecimal | null = null
+  for (const record of records) {
+    if (!matchesFilters(state, record, params, 'price')) continue
+    const price = priceFrom(record)
+    min = min === null ? price : EthAmount.min(min, price)
+    max = max === null ? price : EthAmount.max(max, price)
+  }
+  return {
+    categories,
+    price: { min: min ?? ('0' as EthDecimal), max: max ?? ('0' as EthDecimal) },
+  }
+}
+
+/** Search, combined filters, sort (stable by id), pagination and facets. */
+export function listNfts(state: MockState, params: ListParams) {
+  const matches = Object.values(state.nfts).filter((record) =>
+    matchesFilters(state, record, params),
+  )
 
   matches.sort((a, b) => comparators[params.sort](a, b) || a.id.localeCompare(b.id))
 
@@ -87,6 +137,7 @@ export function listNfts(state: MockState, params: ListParams) {
     pageSize: params.pageSize,
     totalItems,
     totalPages: Math.ceil(totalItems / params.pageSize),
+    facets: buildFacets(state, params),
   }
 }
 
@@ -124,6 +175,7 @@ export function updateEditions(
     data: {
       nftId: record.id,
       priceFrom: priceFrom(record),
+      priceTo: priceTo(record),
       available: totalAvailable(record),
       editions: record.editions.map(({ id, price, available }) => ({ id, price, available })),
     },

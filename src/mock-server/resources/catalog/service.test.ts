@@ -32,10 +32,10 @@ describe('listNfts', () => {
   })
 
   it('combines search and category filters', () => {
-    const result = listNfts(state(), params({ q: 'galaxy', category: ['art'] }))
+    const result = listNfts(state(), params({ q: 'galaxy', category: ['digital-art'] }))
     expect(result.items.length).toBeGreaterThan(0)
     for (const item of result.items) {
-      expect(item.category).toBe('art')
+      expect(item.category).toBe('digital-art')
       expect(`${item.name} ${item.creator.name}`.toLowerCase()).toContain('galaxy')
     }
   })
@@ -60,6 +60,72 @@ describe('listNfts', () => {
       totalItems: 0,
       totalPages: 0,
     })
+  })
+})
+
+describe('listNfts facets', () => {
+  const total = (facets: Record<string, number>) =>
+    Object.values(facets).reduce((sum, count) => sum + count, 0)
+
+  it('counts every one of the 9 categories and sums to the catalog size', () => {
+    const { facets } = listNfts(state(), params())
+    expect(Object.keys(facets.categories)).toHaveLength(9)
+    expect(total(facets.categories)).toBe(NFT_COUNT)
+    for (const count of Object.values(facets.categories)) expect(count).toBeGreaterThan(0)
+  })
+
+  it('ignores the category selection itself but respects the other filters', () => {
+    const all = listNfts(state(), params()).facets.categories
+    const selected = listNfts(state(), params({ category: ['music'] })).facets.categories
+    expect(selected).toEqual(all)
+
+    const searched = listNfts(state(), params({ q: 'galaxy', category: ['music'] }))
+    expect(total(searched.facets.categories)).toBeLessThan(NFT_COUNT)
+    const withoutCategory = listNfts(state(), params({ q: 'galaxy' }))
+    expect(searched.facets.categories).toEqual(withoutCategory.facets.categories)
+  })
+
+  it('reports price bounds of the catalog filtered without the price range', () => {
+    const unfiltered = listNfts(state(), params()).facets.price
+    const ranged = listNfts(state(), params({ priceMin: '1', priceMax: '2' })).facets.price
+    expect(ranged).toEqual(unfiltered)
+    expect(EthAmount.compare(unfiltered.min, unfiltered.max)).toBeLessThan(0)
+
+    const music = listNfts(state(), params({ category: ['music'], pageSize: 48 }))
+    for (const item of music.items) {
+      expect(
+        EthAmount.compare(item.priceFrom as EthDecimal, music.facets.price.min),
+      ).toBeGreaterThanOrEqual(0)
+      expect(
+        EthAmount.compare(item.priceFrom as EthDecimal, music.facets.price.max),
+      ).toBeLessThanOrEqual(0)
+    }
+  })
+
+  it('keeps reachable facets when the filters match nothing', () => {
+    const result = listNfts(state(), params({ q: 'does-not-exist' }))
+    expect(result.totalItems).toBe(0)
+    expect(total(result.facets.categories)).toBe(0)
+    expect(result.facets.price).toEqual({ min: '0', max: '0' })
+  })
+})
+
+describe('listNfts featured', () => {
+  it('returns only NFTs with a featured rank', () => {
+    const result = listNfts(state(), params({ featured: true, pageSize: 48 }))
+    expect(result.items.map((item) => item.id)).toEqual(
+      listHighlights(state()).map((item) => item.id),
+    )
+  })
+})
+
+describe('summary priceTo', () => {
+  it('is the highest edition price, never below priceFrom', () => {
+    for (const item of listNfts(state(), params({ pageSize: 48 })).items) {
+      expect(
+        EthAmount.compare(item.priceTo as EthDecimal, item.priceFrom as EthDecimal),
+      ).toBeGreaterThanOrEqual(0)
+    }
   })
 })
 

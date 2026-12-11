@@ -4,9 +4,9 @@ import type { CreatorRecord, EditionRecord, NftRecord } from '../db/state'
 import { createPrng } from '../lib/prng'
 
 /**
- * Deterministic catalog: 64 NFTs across 8 categories and 12 creators, with a
+ * Deterministic catalog: 64 NFTs across 9 categories and 12 creators, with a
  * spread of prices, 1–3 editions each, some sold out. Enough variety for
- * search, combined filters, every sort and 6 pages at 12 per page.
+ * search, combined filters, every sort and 8 pages at 9 per page.
  */
 export const NFT_COUNT = 64
 const ARTWORKS = 16

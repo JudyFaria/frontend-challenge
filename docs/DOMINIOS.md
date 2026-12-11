@@ -44,6 +44,7 @@ A seta indica dependência (quem aponta usa a interface do outro). O mapa está 
 | Edição                | `Edition`                        | Variante comprável de um NFT (Standard/Limited/Unique), com preço, `supply`, `available` e `maxPerOrder` próprios                            |
 | Disponibilidade       | `available`                      | Quantas unidades ainda podem ser compradas. 0 = esgotado                                                                                     |
 | Preço a partir de     | `priceFrom`                      | Menor preço entre as edições do NFT                                                                                                          |
+| Preço até             | `priceTo`                        | Maior preço entre as edições do NFT; com `priceFrom` forma a faixa exibida no card                                                           |
 | Destaques             | `highlights`                     | NFTs com `featuredRank`, exibidos no topo do início                                                                                          |
 | Consulta do catálogo  | `CatalogQuery` / `CatalogSearch` | Busca, categorias, "só disponíveis", faixa de preço, ordenação e página, vivendo na URL                                                      |
 | Versão                | `version`                        | Contador por recurso, incrementado a cada mudança de preço/estoque (ou estado do pedido). Ordena eventos                                     |

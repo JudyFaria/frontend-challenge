@@ -43,6 +43,7 @@ describe('EthAmount', () => {
     expect(EthAmount.compare(eth('1'), eth('2'))).toBe(-1)
     expect(EthAmount.compare(eth('2'), eth('1'))).toBe(1)
     expect(EthAmount.min(eth('2'), eth('1'))).toBe('1')
+    expect(EthAmount.max(eth('2'), eth('1'))).toBe('2')
   })
 
   it('formats for display with rounding and padding', () => {

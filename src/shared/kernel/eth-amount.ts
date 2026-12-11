@@ -86,6 +86,10 @@ export const EthAmount = {
     return EthAmount.compare(a, b) <= 0 ? a : b
   },
 
+  max(a: EthDecimal, b: EthDecimal): EthDecimal {
+    return EthAmount.compare(a, b) >= 0 ? a : b
+  },
+
   isZero(a: EthDecimal): boolean {
     return toWei(a) === 0n
   },

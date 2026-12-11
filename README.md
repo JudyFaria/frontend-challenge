@@ -77,7 +77,7 @@ O MSW intercepta REST (`/api/v1/*`) e o Socket.IO (path `/realtime/`, só WebSoc
 
 | Cenário            | Comportamento                                                                         |
 | ------------------ | ------------------------------------------------------------------------------------- |
-| `default`          | Catálogo completo (64 NFTs, 8 categorias), latência 60–180 ms                         |
+| `default`          | Catálogo completo (64 NFTs, 9 categorias), latência 60–180 ms                         |
 | `empty-catalog`    | Nenhum NFT: estados vazios                                                            |
 | `slow-network`     | Toda chamada leva 2,5 s: skeletons visíveis                                           |
 | `variable-latency` | Latência determinística (seed) entre 100 ms e 2 s                                     |

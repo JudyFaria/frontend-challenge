@@ -46,6 +46,7 @@ export const nftUpdatedEventSchema = envelope(
   z.object({
     nftId: NftId,
     priceFrom: ethDecimalSchema,
+    priceTo: ethDecimalSchema,
     available: z.number().int().min(0),
     editions: z.array(
       z.object({
