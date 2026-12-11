@@ -9,7 +9,9 @@ test.describe('hero', () => {
     await expect(page.getByRole('link', { name: 'EXPLORAR' })).toBeVisible()
     await expect(page.getByTestId('hero-slide')).toHaveCount(3)
     await expect(page.locator('[data-testid="hero-slide"][data-active="true"]')).toHaveCount(1)
-    await expect(page.getByRole('tab')).toHaveCount(3)
+    await expect(
+      page.locator('section[aria-labelledby="hero-title"]').getByRole('tab'),
+    ).toHaveCount(3)
   })
 
   test('copy follows the viewport', async ({ page, mock, isMobile }) => {
@@ -108,13 +110,17 @@ test.describe('hero (degraded)', () => {
     await mock.open('/', 'empty-catalog')
     await expect(page.getByTestId('hero-placeholder')).toBeVisible()
     await expect(page.getByRole('link', { name: 'EXPLORAR' })).toBeVisible()
-    await expect(page.getByRole('tab')).toHaveCount(0)
+    await expect(
+      page.locator('section[aria-labelledby="hero-title"]').getByRole('tab'),
+    ).toHaveCount(0)
   })
 
   test('server errors: placeholder, no error shown in the hero', async ({ page, mock }) => {
     await mock.open('/', 'server-errors')
     await expect(page.getByTestId('hero-placeholder')).toBeVisible({ timeout: 15_000 })
     await expect(page.getByRole('link', { name: 'EXPLORAR' })).toBeVisible()
-    await expect(page.getByRole('tab')).toHaveCount(0)
+    await expect(
+      page.locator('section[aria-labelledby="hero-title"]').getByRole('tab'),
+    ).toHaveCount(0)
   })
 })
